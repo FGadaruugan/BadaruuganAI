@@ -17,7 +17,7 @@ allowed_origins = [
     origin.strip()
     for origin in os.getenv(
         "ALLOWED_ORIGINS",
-        "http://127.0.0.1:5000,http://localhost:5000"
+        "https://fgadaruugan.github.io,http://127.0.0.1:5000,http://localhost:5000"
     ).split(",")
     if origin.strip()
 ]
