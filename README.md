@@ -4,7 +4,8 @@ A friendly, intelligent, Mongolian-first AI chatbot.
 
 ## Project structure
 
-- `frontend/` — responsive chat interface (HTML, CSS, JavaScript).
+- `index.html` — main chat page in the repository root.
+- `frontend/style.css` and `frontend/script.js` — chat design and browser interactions.
 - `backend/app.py` — Flask server and OpenAI Responses API connection.
 - `.env.example` — safe environment-variable template. Never put a real key here.
 
@@ -44,6 +45,6 @@ A friendly, intelligent, Mongolian-first AI chatbot.
 
 The app includes a `render.yaml` blueprint for a Python web service. Deploy the repository as a web service and add your API key as a private environment variable in the hosting dashboard. Do not commit `.env` or any real API key.
 
-GitHub Pages only serves static files; it cannot run this Python backend. This project is currently designed to run as one Flask web service so the browser never receives the API key.
+GitHub Pages only serves static files; it cannot run this Python backend. This project is designed to run as one Flask web service so the browser never receives the API key.
 
 API usage may cost money and requires an eligible account. As the project owner is under 18, ask a parent or guardian to handle account setup, billing, and API key management where required.
