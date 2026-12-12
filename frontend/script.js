@@ -1,4 +1,4 @@
-// When the frontend and backend are hosted separately, set this to your backend URL.
+// The Flask app serves both the frontend and API from the same origin.
 const API_BASE_URL = "";
 
 const form = document.getElementById("chat-form");
@@ -55,7 +55,6 @@ async function sendMessage(text) {
   } catch (error) {
     pending.classList.add("error");
     pending.textContent = "Алдаа: " + error.message;
-    history.pop();
   } finally {
     sendButton.disabled = false;
     input.focus();
