@@ -48,7 +48,6 @@ def chat():
     if not isinstance(messages, list) or not messages:
         return jsonify({"error": "Мессежийн жагсаалт хоосон байна."}), 400
 
-    # Keep only recent user/assistant messages and limit input size.
     clean_messages = []
     for item in messages[-12:]:
         if not isinstance(item, dict):
@@ -86,4 +85,4 @@ def chat():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=False)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
