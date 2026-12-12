@@ -1,5 +1,5 @@
 // The Flask app serves both the frontend and API from the same origin.
-const API_BASE_URL = "";
+const API_BASE_URL = "https://badaruuganai.onrender.com";
 
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
@@ -45,6 +45,13 @@ async function sendMessage(text) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: history.slice(-12) })
     });
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      const responseText = await response.text();
+      throw new Error(
+        `Сервер JSON биш хариу буцаалаа (HTTP ${response.status}). Backend URL болон Render deployment-ээ шалга.`
+      );
+    }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Хүсэлт амжилтгүй боллоо.");
     if (typeof data.reply !== "string" || !data.reply.trim()) {
