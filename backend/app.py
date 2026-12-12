@@ -91,7 +91,7 @@ def chat():
             for item in clean_messages
         ]
         response = client.models.generate_content(
-            model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
             contents=gemini_messages,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTIONS
