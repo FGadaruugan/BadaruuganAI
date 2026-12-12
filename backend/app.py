@@ -7,9 +7,10 @@ from flask_cors import CORS
 from openai import OpenAI
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = ROOT_DIR / "frontend"
 load_dotenv(ROOT_DIR / ".env")
 
-app = Flask(__name__, static_folder=str(ROOT_DIR / "frontend"), static_url_path="")
+app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 allowed_origins = [
@@ -32,7 +33,7 @@ Explain difficult ideas in simple steps.
 
 @app.get("/")
 def home():
-    return send_from_directory(app.static_folder, "index.html")
+    return send_from_directory(ROOT_DIR, "index.html")
 
 
 @app.get("/api/health")
