@@ -4,7 +4,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
-from openai import OpenAI
+from google import genai
+from google.genai import types
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
@@ -74,20 +75,32 @@ def chat():
     if not clean_messages or clean_messages[-1]["role"] != "user":
         return jsonify({"error": "Сүүлийн мессеж хэрэглэгчийнх байх ёстой."}), 400
 
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key or api_key == "put_your_secret_key_here":
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
         return jsonify({
-            "error": "OPENAI_API_KEY тохируулаагүй байна. Backend-ийн .env файлд API түлхүүрээ тохируул."
+            "error": "GEMINI_API_KEY тохируулаагүй байна. Render-ийн Environment хэсэгт Gemini API түлхүүрээ нэм."
         }), 503
 
     try:
-        client = OpenAI(api_key=api_key)
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-6.3-astra"),
-            instructions=SYSTEM_INSTRUCTIONS,
-            input=clean_messages,
+        client = genai.Client(api_key=api_key)
+        gemini_messages = [
+            {
+                "role": "user" if item["role"] == "user" else "model",
+                "parts": [{"text": item["content"]}],
+            }
+            for item in clean_messages
+        ]
+        response = client.models.generate_content(
+            model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            contents=gemini_messages,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTIONS
+            ),
         )
-        return jsonify({"reply": response.output_text})
+        reply = response.text or ""
+        if not reply.strip():
+            raise RuntimeError("Gemini хоосон хариу буцаалаа.")
+        return jsonify({"reply": reply})
     except Exception:
         app.logger.exception("AI request failed")
         return jsonify({
