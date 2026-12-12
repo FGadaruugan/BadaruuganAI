@@ -5,7 +5,7 @@ A friendly, intelligent, Mongolian-first AI chatbot.
 ## Project structure
 
 - `index.html` — main chat page in the repository root.
-- `frontend/style.css` and `frontend/script.js` — chat design and browser interactions.
+- `style.css` and `script.js` — chat design and browser interactions.
 - `backend/app.py` — Flask server and OpenAI Responses API connection.
 - `.env.example` — safe environment-variable template. Never put a real key here.
 
