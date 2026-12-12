@@ -10,7 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 load_dotenv(ROOT_DIR / ".env")
 
-app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
+app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 allowed_origins = [
@@ -34,6 +34,16 @@ Explain difficult ideas in simple steps.
 @app.get("/")
 def home():
     return send_from_directory(ROOT_DIR, "index.html")
+
+
+@app.get("/style.css")
+def stylesheet():
+    return send_from_directory(ROOT_DIR, "style.css")
+
+
+@app.get("/script.js")
+def javascript():
+    return send_from_directory(ROOT_DIR, "script.js")
 
 
 @app.get("/api/health")
