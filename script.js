@@ -7,7 +7,37 @@ const messagesEl = document.getElementById("messages");
 const sendButton = document.getElementById("send-button");
 const welcome = document.getElementById("welcome");
 
+const STORAGE_KEY = "badaruuganai_chat_history_v1";
+const MAX_SAVED_MESSAGES = 100;
+
 let history = [];
+
+function saveHistory() {
+  try {
+    history = history.slice(-MAX_SAVED_MESSAGES);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  } catch (error) {
+    console.warn("Чатын түүхийг хадгалж чадсангүй:", error);
+  }
+}
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) return;
+
+    history = saved.filter(item =>
+      item &&
+      (item.role === "user" || item.role === "assistant") &&
+      typeof item.content === "string"
+    ).slice(-MAX_SAVED_MESSAGES);
+
+    history.forEach(item => addMessage(item.role, item.content));
+  } catch (error) {
+    console.warn("Өмнөх чатын түүхийг уншиж чадсангүй:", error);
+    history = [];
+  }
+}
 
 function addMessage(role, text, extraClass = "") {
   if (welcome && welcome.isConnected) welcome.remove();
@@ -21,6 +51,7 @@ function addMessage(role, text, extraClass = "") {
 
 function resetChat() {
   history = [];
+  localStorage.removeItem(STORAGE_KEY);
   messagesEl.innerHTML = "";
   const intro = document.createElement("div");
   intro.className = "welcome";
@@ -34,6 +65,7 @@ async function sendMessage(text) {
 
   addMessage("user", clean);
   history.push({ role: "user", content: clean });
+  saveHistory();
   input.value = "";
   input.style.height = "auto";
   sendButton.disabled = true;
@@ -59,6 +91,7 @@ async function sendMessage(text) {
     }
     pending.textContent = data.reply;
     history.push({ role: "assistant", content: data.reply });
+    saveHistory();
   } catch (error) {
     pending.classList.add("error");
     pending.textContent = "Алдаа: " + error.message;
@@ -78,6 +111,8 @@ input.addEventListener("input", () => {
   input.style.height = "auto";
   input.style.height = Math.min(input.scrollHeight, 150) + "px";
 });
+
+loadHistory();
 
 document.getElementById("new-chat").addEventListener("click", resetChat);
 document.getElementById("clear-chat").addEventListener("click", resetChat);
